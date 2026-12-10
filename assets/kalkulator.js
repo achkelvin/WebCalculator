@@ -28,7 +28,7 @@ function inverseNumber() {
   if (calculator.displayNumber === '0') {
     return;
   }
-  calculator.displayNumber = calculator.displayNumber * -1;
+  calculator.displayNumber = String(calculator.displayNumber * -1);
 }
  
 function handleOperator(operator) {
@@ -55,7 +55,7 @@ function performCalculation() {
     result = parseInt(calculator.firstNumber) - parseInt(calculator.displayNumber);
   }
  
-  calculator.displayNumber = result;
+  calculator.displayNumber = String(result);
 }
  
  
