@@ -24,7 +24,9 @@
     text-align: center;
     padding: 40px;
     border: 1px solid black;
-    background: -webkit-linear-gradient(top, #d2d2d2, #ddd);
+    background: linear-gradient(to bottom, #d2d2d2, #ddd);
+    color: inherit;
+    font-family: inherit;
     cursor: pointer;
  }
  .double {
@@ -51,6 +53,10 @@
   }
   .button:hover {
     font-weight: bold;
+  }
+  .button:focus-visible {
+    outline: 3px solid #1e6fd9;
+    outline-offset: -3px;
   }
   @media screen and (max-width: 513px) {
     .button {
