@@ -8,7 +8,17 @@ DOM manipulation and event handling.
 - Add and subtract whole numbers
 - Flip the sign of the current number with `+/-`
 - Clear everything with `CE`
+- Keyboard support (see below)
 - Responsive layout built with Flexbox
+
+## Keyboard shortcuts
+
+| Key                 | Action               |
+| ------------------- | -------------------- |
+| `0`–`9`             | enter a digit        |
+| `+` / `-`           | pick an operator     |
+| `Enter` or `=`      | calculate the result |
+| `Escape` or `Delete`| clear everything     |
 
 ## Project layout
 
@@ -29,7 +39,8 @@ All state lives in a single `calculator` object:
 | `firstNumber`            | the number entered before the operator        |
 | `waitingForSecondNumber` | `true` once an operator has been picked       |
 
-Each button click updates this object and then redraws the display.
+Button clicks and key presses both go through `handleInput()`, which updates
+this object and then redraws the display.
 
 ## Running it
 
