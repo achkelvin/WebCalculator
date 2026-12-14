@@ -59,36 +59,30 @@ function performCalculation() {
 }
  
  
+function handleInput(value) {
+  switch (value) {
+    case 'CE':
+      clearCalculator();
+      break;
+    case '+/-':
+      inverseNumber();
+      break;
+    case '=':
+      performCalculation();
+      break;
+    case '+':
+    case '-':
+      handleOperator(value);
+      return;
+    default:
+      inputDigit(value);
+  }
+  updateDisplay();
+}
+
 const buttons = document.querySelectorAll('.button');
 for (const button of buttons) {
   button.addEventListener('click', function (event) {
-    // mendapatkan objek elemen yang diklik
-    const target = event.target;
- 
-    if (target.classList.contains('clear')) {
-      clearCalculator();
-      updateDisplay();
-      return;
-    }
- 
-    if (target.classList.contains('negative')) {
-      inverseNumber();
-      updateDisplay();
-      return;
-    }
- 
-    if (target.classList.contains('equals')) {
-      performCalculation();
-      updateDisplay();
-      return;
-    }
- 
-    if (target.classList.contains('operator')) {
-      handleOperator(target.innerText)
-      return;
-    }
- 
-    inputDigit(target.innerText);
-    updateDisplay();
+    handleInput(event.currentTarget.innerText.trim());
   });
 }
