@@ -59,6 +59,10 @@ function performCalculation() {
   }
  
   calculator.displayNumber = String(result);
+  calculator.operator = null;
+  calculator.firstNumber = null;
+  calculator.waitingForSecondNumber = false;
+  calculator.startNewNumber = true;
 }
  
  
