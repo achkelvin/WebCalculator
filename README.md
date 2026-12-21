@@ -6,6 +6,8 @@ DOM manipulation and event handling.
 ## Features
 
 - Add and subtract whole numbers
+- Chain operations: `1 + 2 + 4 =` gives `7`
+- Typing after `=` starts a new number; `+` or `-` keeps going from the result
 - Flip the sign of the current number with `+/-`
 - Clear everything with `CE`
 - Keyboard support (see below)
@@ -38,6 +40,7 @@ All state lives in a single `calculator` object:
 | `operator`               | the chosen operator, `+` or `-`               |
 | `firstNumber`            | the number entered before the operator        |
 | `waitingForSecondNumber` | `true` once an operator has been picked       |
+| `startNewNumber`         | `true` when the next digit replaces the display |
 
 Button clicks and key presses both go through `handleInput()`, which updates
 this object and then redraws the display.
