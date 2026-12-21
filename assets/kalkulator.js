@@ -3,6 +3,7 @@ const calculator = {
   operator: null,
   firstNumber: null,
   waitingForSecondNumber: false,
+  startNewNumber: false,
 };
  
 function updateDisplay() {
@@ -14,11 +15,13 @@ function clearCalculator() {
   calculator.operator = null;
   calculator.firstNumber = null;
   calculator.waitingForSecondNumber = false;
+  calculator.startNewNumber = false;
 }
  
 function inputDigit(digit) {
-  if (calculator.displayNumber === '0') {
+  if (calculator.startNewNumber || calculator.displayNumber === '0') {
     calculator.displayNumber = digit;
+    calculator.startNewNumber = false;
   } else {
     calculator.displayNumber += digit;
   }
@@ -36,7 +39,7 @@ function handleOperator(operator) {
     calculator.operator = operator;
     calculator.waitingForSecondNumber = true;
     calculator.firstNumber = calculator.displayNumber;
-    calculator.displayNumber = '0';
+    calculator.startNewNumber = true;
   } else {
     alert('Operator sudah ditetapkan');
   }
@@ -73,7 +76,7 @@ function handleInput(value) {
     case '+':
     case '-':
       handleOperator(value);
-      return;
+      break;
     default:
       inputDigit(value);
   }
