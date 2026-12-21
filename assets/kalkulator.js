@@ -35,19 +35,21 @@ function inverseNumber() {
 }
  
 function handleOperator(operator) {
-  if (!calculator.waitingForSecondNumber) {
-    calculator.operator = operator;
-    calculator.waitingForSecondNumber = true;
-    calculator.firstNumber = calculator.displayNumber;
-    calculator.startNewNumber = true;
-  } else {
-    alert('Operator sudah ditetapkan');
+  // A second number has been typed, so finish that sum first: 1 + 2 + gives 3 +.
+  if (calculator.waitingForSecondNumber && !calculator.startNewNumber) {
+    performCalculation();
   }
+
+  // Pressing another operator before typing a number just swaps it.
+  calculator.operator = operator;
+  calculator.waitingForSecondNumber = true;
+  calculator.firstNumber = calculator.displayNumber;
+  calculator.startNewNumber = true;
 }
  
 function performCalculation() {
+  // Nothing to calculate yet, so leave the display as it is.
   if (calculator.firstNumber == null || calculator.operator == null) {
-    alert('Anda belum menetapkan operator');
     return;
   }
  
