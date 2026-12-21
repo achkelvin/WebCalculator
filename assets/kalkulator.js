@@ -32,6 +32,11 @@ function inverseNumber() {
     return;
   }
   calculator.displayNumber = String(calculator.displayNumber * -1);
+
+  // Right after an operator the screen still shows the first number, so flip that too.
+  if (calculator.waitingForSecondNumber && calculator.startNewNumber) {
+    calculator.firstNumber = calculator.displayNumber;
+  }
 }
  
 function handleOperator(operator) {
