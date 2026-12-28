@@ -39,6 +39,7 @@
     background-color: #333333;
     border: 1px solid black;
     font-size: 2em;
+    overflow-wrap: anywhere;
   }
   .operator,
 .negative,
@@ -61,5 +62,8 @@
   @media screen and (max-width: 513px) {
     .button {
         padding: 10px;
+    }
+    .display {
+        font-size: 1em;
     }
  }
