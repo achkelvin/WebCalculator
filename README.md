@@ -25,9 +25,10 @@ DOM manipulation and event handling.
 ## Project layout
 
 ```
-index.html           calculator markup
-assets/style.css     layout and button styles
-assets/kalkulator.js calculator state and button handlers
+index.html              calculator markup
+assets/style.css        layout and button styles
+assets/calculator.js    calculator state and arithmetic, no DOM access
+assets/kalkulator.js    button, keyboard and display handling
 ```
 
 ## How it works
@@ -43,7 +44,7 @@ All state lives in a single `calculator` object:
 | `startNewNumber`         | `true` when the next digit replaces the display |
 
 Button clicks and key presses both go through `handleInput()`, which updates
-this object and then redraws the display.
+this object with `applyInput()` and then redraws the display.
 
 ## Running it
 
