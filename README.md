@@ -5,9 +5,11 @@ DOM manipulation and event handling.
 
 ## Features
 
-- Add and subtract whole numbers
-- Chain operations: `1 + 2 + 4 =` gives `7`
-- Typing after `=` starts a new number; `+` or `-` keeps going from the result
+- Add, subtract, multiply and divide
+- Type decimals with `.`; results are rounded so `0.1 + 0.2` gives `0.3`
+- Chain operations from left to right: `2 + 3 × 4 =` gives `20`, as on a pocket calculator
+- Dividing by zero shows `Error`; the next key starts over
+- Typing after `=` starts a new number; `+`, `-`, `×` or `÷` keeps going from the result
 - Flip the sign of the current number with `+/-`
 - Clear everything with `CE`
 - Keyboard support (see below)
@@ -18,7 +20,8 @@ DOM manipulation and event handling.
 | Key                 | Action               |
 | ------------------- | -------------------- |
 | `0`–`9`             | enter a digit        |
-| `+` / `-`           | pick an operator     |
+| `.` or `,`          | enter a decimal point |
+| `+` `-` `*` `/`     | pick an operator     |
 | `Enter` or `=`      | calculate the result |
 | `Escape` or `Delete`| clear everything     |
 
@@ -38,13 +41,22 @@ All state lives in a single `calculator` object:
 | Field                    | Meaning                                       |
 | ------------------------ | --------------------------------------------- |
 | `displayNumber`          | the text shown on the display                 |
-| `operator`               | the chosen operator, `+` or `-`               |
+| `operator`               | the chosen operator: `+`, `-`, `×` or `÷`     |
 | `firstNumber`            | the number entered before the operator        |
 | `waitingForSecondNumber` | `true` once an operator has been picked       |
 | `startNewNumber`         | `true` when the next digit replaces the display |
 
 Button clicks and key presses both go through `handleInput()`, which updates
 this object with `applyInput()` and then redraws the display.
+
+## Tests
+
+The state logic is covered by Node's built-in test runner (Node 18 or newer),
+with nothing to install:
+
+```bash
+npm test
+```
 
 ## Running it
 
