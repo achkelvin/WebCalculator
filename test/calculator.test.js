@@ -85,3 +85,43 @@ test('does not carry an operator over an error in a chain', () => {
 test('shows Error when a chained operation divides by zero', () => {
   assert.equal(press('5 ÷ 0 +'), 'Error');
 });
+
+test('types a decimal number', () => {
+  assert.equal(press('1 . 5 + 2 . 2 5 ='), '3.75');
+});
+
+test('ignores a second decimal point', () => {
+  assert.equal(press('1 . 5 . 2'), '1.52');
+});
+
+test('starts with 0. when the point comes first', () => {
+  assert.equal(press('. 5'), '0.5');
+});
+
+test('starts a new decimal after an operator', () => {
+  assert.equal(press('2 + . 5'), '0.5');
+});
+
+test('starts a new decimal after a result', () => {
+  assert.equal(press('1 + 1 = . 5'), '0.5');
+});
+
+test('starts a new decimal after an error', () => {
+  assert.equal(press('1 ÷ 0 = . 5'), '0.5');
+});
+
+test('keeps an unfinished decimal when flipping the sign', () => {
+  assert.equal(press('1 . +/- 5'), '-1.5');
+});
+
+test('flips a negative number back to positive', () => {
+  assert.equal(press('1 . 5 +/- +/-'), '1.5');
+});
+
+test('hides floating point rounding errors', () => {
+  assert.equal(press('0 . 1 + 0 . 2 ='), '0.3');
+});
+
+test('keeps every digit of a large whole number', () => {
+  assert.equal(press('1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 + 1 ='), '123456789012346');
+});

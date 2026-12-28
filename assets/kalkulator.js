@@ -23,6 +23,8 @@ const KEY_TO_INPUT = {
   '-': '-',
   '*': '×',
   '/': '÷',
+  '.': '.',
+  ',': '.',
 };
 
 document.addEventListener('keydown', function (event) {

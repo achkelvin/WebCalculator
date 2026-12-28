@@ -1,4 +1,5 @@
 const ERROR_TEXT = 'Error';
+const MAX_SIGNIFICANT_DIGITS = 12;
 
 const OPERATIONS = {
   '+': (a, b) => a + b,
@@ -39,11 +40,26 @@ function inputDigit(digit) {
   }
 }
 
+function inputDecimalPoint() {
+  if (calculator.startNewNumber) {
+    calculator.displayNumber = '0';
+    calculator.startNewNumber = false;
+  }
+  if (!calculator.displayNumber.includes('.')) {
+    calculator.displayNumber += '.';
+  }
+}
+
 function inverseNumber() {
   if (calculator.displayNumber === '0') {
     return;
   }
-  calculator.displayNumber = String(calculator.displayNumber * -1);
+
+  // Edit the text rather than the number, so an unfinished "1." keeps its point.
+  const isNegative = calculator.displayNumber.startsWith('-');
+  calculator.displayNumber = isNegative
+    ? calculator.displayNumber.slice(1)
+    : `-${calculator.displayNumber}`;
 
   // Right after an operator the screen still shows the first number, so flip that too.
   if (calculator.waitingForSecondNumber && calculator.startNewNumber) {
@@ -67,6 +83,18 @@ function handleOperator(operator) {
   calculator.startNewNumber = true;
 }
 
+function formatResult(result) {
+  // Dividing by zero gives Infinity or NaN, which are not useful on the display.
+  if (!Number.isFinite(result)) {
+    return ERROR_TEXT;
+  }
+  if (Number.isInteger(result)) {
+    return String(result);
+  }
+  // Rounding hides binary fraction noise such as 0.1 + 0.2 = 0.30000000000000004.
+  return String(Number(result.toPrecision(MAX_SIGNIFICANT_DIGITS)));
+}
+
 function performCalculation() {
   // Nothing to calculate yet, so leave the display as it is.
   if (calculator.firstNumber == null || calculator.operator == null) {
@@ -76,8 +104,7 @@ function performCalculation() {
   const calculate = OPERATIONS[calculator.operator];
   const result = calculate(Number(calculator.firstNumber), Number(calculator.displayNumber));
 
-  // Dividing by zero gives Infinity or NaN, which are not useful on the display.
-  calculator.displayNumber = Number.isFinite(result) ? String(result) : ERROR_TEXT;
+  calculator.displayNumber = formatResult(result);
   calculator.operator = null;
   calculator.firstNumber = null;
   calculator.waitingForSecondNumber = false;
@@ -102,6 +129,9 @@ function applyInput(value) {
     case '×':
     case '÷':
       handleOperator(value);
+      break;
+    case '.':
+      inputDecimalPoint();
       break;
     default:
       inputDigit(value);
