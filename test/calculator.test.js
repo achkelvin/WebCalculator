@@ -49,3 +49,39 @@ test('flips the first number right after an operator', () => {
 test('CE clears a pending operation', () => {
   assert.equal(press('5 + 3 CE 4 ='), '4');
 });
+
+test('multiplies two numbers', () => {
+  assert.equal(press('6 × 7 ='), '42');
+});
+
+test('divides two numbers', () => {
+  assert.equal(press('8 ÷ 2 ='), '4');
+});
+
+test('works from left to right, without operator precedence', () => {
+  assert.equal(press('2 + 3 × 4 ='), '20');
+});
+
+test('keeps the fraction of an uneven division in the next operation', () => {
+  assert.equal(press('5 ÷ 2 = × 2 ='), '5');
+});
+
+test('shows Error when dividing by zero', () => {
+  assert.equal(press('5 ÷ 0 ='), 'Error');
+});
+
+test('starts over from zero when an operator follows an error', () => {
+  assert.equal(press('5 ÷ 0 = + 3 ='), '3');
+});
+
+test('flipping the sign of an error clears it', () => {
+  assert.equal(press('5 ÷ 0 = +/-'), '0');
+});
+
+test('does not carry an operator over an error in a chain', () => {
+  assert.equal(press('5 ÷ 0 + 3 ='), '3');
+});
+
+test('shows Error when a chained operation divides by zero', () => {
+  assert.equal(press('5 ÷ 0 +'), 'Error');
+});

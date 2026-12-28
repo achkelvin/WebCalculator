@@ -1,3 +1,12 @@
+const ERROR_TEXT = 'Error';
+
+const OPERATIONS = {
+  '+': (a, b) => a + b,
+  '-': (a, b) => a - b,
+  '×': (a, b) => a * b,
+  '÷': (a, b) => a / b,
+};
+
 const calculator = {
   displayNumber: '0',
   operator: null,
@@ -12,6 +21,13 @@ function clearCalculator() {
   calculator.firstNumber = null;
   calculator.waitingForSecondNumber = false;
   calculator.startNewNumber = false;
+}
+
+// An error is not a number to continue from, so any key after it starts over.
+function clearError() {
+  if (calculator.displayNumber === ERROR_TEXT) {
+    clearCalculator();
+  }
 }
 
 function inputDigit(digit) {
@@ -39,6 +55,9 @@ function handleOperator(operator) {
   // A second number has been typed, so finish that sum first: 1 + 2 + gives 3 +.
   if (calculator.waitingForSecondNumber && !calculator.startNewNumber) {
     performCalculation();
+    if (calculator.displayNumber === ERROR_TEXT) {
+      return;
+    }
   }
 
   // Pressing another operator before typing a number just swaps it.
@@ -54,14 +73,11 @@ function performCalculation() {
     return;
   }
 
-  let result = 0;
-  if (calculator.operator === '+') {
-    result = parseInt(calculator.firstNumber) + parseInt(calculator.displayNumber);
-  } else {
-    result = parseInt(calculator.firstNumber) - parseInt(calculator.displayNumber);
-  }
+  const calculate = OPERATIONS[calculator.operator];
+  const result = calculate(Number(calculator.firstNumber), Number(calculator.displayNumber));
 
-  calculator.displayNumber = String(result);
+  // Dividing by zero gives Infinity or NaN, which are not useful on the display.
+  calculator.displayNumber = Number.isFinite(result) ? String(result) : ERROR_TEXT;
   calculator.operator = null;
   calculator.firstNumber = null;
   calculator.waitingForSecondNumber = false;
@@ -69,6 +85,8 @@ function performCalculation() {
 }
 
 function applyInput(value) {
+  clearError();
+
   switch (value) {
     case 'CE':
       clearCalculator();
@@ -81,6 +99,8 @@ function applyInput(value) {
       break;
     case '+':
     case '-':
+    case '×':
+    case '÷':
       handleOperator(value);
       break;
     default:

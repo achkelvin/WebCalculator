@@ -21,6 +21,8 @@ const KEY_TO_INPUT = {
   Delete: 'CE',
   '+': '+',
   '-': '-',
+  '*': '×',
+  '/': '÷',
 };
 
 document.addEventListener('keydown', function (event) {
