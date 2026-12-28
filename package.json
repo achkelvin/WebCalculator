@@ -1,0 +1,9 @@
+{
+  "name": "web-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small calculator built with plain HTML, CSS and JavaScript",
+  "scripts": {
+    "test": "node --test"
+  }
+}
